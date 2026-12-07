@@ -110,7 +110,7 @@
   // ==================================
 
   // Tự động tạo link ảnh QR chuẩn VietQR
-  const qrUrl = `https://vietqr.io{BANK_ID}-${ACCOUNT_NO}-compact2.png?addInfo=${encodeURIComponent(DESCRIPTION)}&accountName=${encodeURIComponent(ACCOUNT_NAME)}`;
+  const qrUrl = "./qr.";
 
   document.getElementById("qr-image").src = qrUrl;
   document.getElementById("download-qr").href = qrUrl;
