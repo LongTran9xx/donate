@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ủng hộ tác giả</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #1a1a1a;
+    }
+    p {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .qr-img {
+      width: 240px;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid #eee;
+      margin-bottom: 16px;
+    }
+    .info-box {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #333;
+    }
+    .info-box strong {
+      display: block;
+      font-size: 16px;
+      margin-top: 4px;
+      color: #000;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+    .btn-primary {
+      background-color: #0066ff;
+      color: #fff;
+    }
+    .btn-primary:active {
+      background-color: #0052cc;
+    }
+    .btn-secondary {
+      background-color: #e9ecef;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>☕ Mời tác giả ly cà phê</h2>
+  <p>Cảm ơn bạn đã sử dụng ứng dụng! Mọi đóng góp của bạn đều là động lực lớn giúp mình duy trì và phát triển thêm tính năng mới.</p>
+  
+  <!-- Ảnh QR tự động tạo theo thông tin bên dưới -->
+  <img id="qr-image" class="qr-img" src="" alt="Mã QR Chuyển Khoản">
+
+  <div class="info-box">
+    <span id="bank-name-display">Ngân hàng: ...</span>
+    <strong id="acc-num-display">...</strong>
+    <span id="acc-owner-display" style="font-size: 13px; color: #666;">...</span>
+  </div>
+
+  <button class="btn btn-primary" onclick="copySTK()">📋 Copy Số Tài Khoản</button>
+  <a id="download-qr" class="btn btn-secondary" download="QR-Donate.png" href="#" target="_blank">⬇️ Tải ảnh QR về máy</a>
+</div>
+
+<script>
+  // === BẠN CHỈ CẦN SỬA 4 DÒNG NÀY ===
+  const BANK_ID = "ACB";               // Mã ngân hàng (VD: VCB, TCB, MB, ACB, BIDV, TPB, VPB...)
+  const ACCOUNT_NO = "18882911";    // Số tài khoản của bạn
+  const ACCOUNT_NAME = "TRAN THE LONG";// Tên chủ tài khoản (viết hoa không dấu)
+  const DESCRIPTION = "Donate ung ho"; // Nội dung chuyển khoản mặc định
+  // ==================================
+
+  // Tự động tạo link ảnh QR chuẩn VietQR
+  const qrUrl = `https://vietqr.io{BANK_ID}-${ACCOUNT_NO}-compact2.png?addInfo=${encodeURIComponent(DESCRIPTION)}&accountName=${encodeURIComponent(ACCOUNT_NAME)}`;
+
+  document.getElementById("qr-image").src = qrUrl;
+  document.getElementById("download-qr").href = qrUrl;
+  document.getElementById("bank-name-display").innerText = "Ngân hàng: " + BANK_ID;
+  document.getElementById("acc-num-display").innerText = ACCOUNT_NO;
+  document.getElementById("acc-owner-display").innerText = ACCOUNT_NAME;
+
+  function copySTK() {
+    navigator.clipboard.writeText(ACCOUNT_NO).then(() => {
+      alert("Đã copy số tài khoản: " + ACCOUNT_NO);
+    }).catch(() => {
+      alert("Số tài khoản của bạn là: " + ACCOUNT_NO);
+    });
+  }
+</script>
+
+</body>
+</html>
